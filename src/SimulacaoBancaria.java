@@ -18,7 +18,11 @@ public class SimulacaoBancaria {
                 // Adiciionar Valor no Saldo
                 System.out.println("Qual Valor Gostaria de depositar? " );
                 double valorDeposito = scanner.nextDouble();
-                saldo += valorDeposito;
+                if (Double.isFinite(valorDeposito) && valorDeposito > 0) {
+                    saldo += valorDeposito;
+                } else {
+                    System.out.println("Valor invalido");
+                }
                 break;
 
                 //Saca o Valor do Saldo
@@ -27,7 +31,9 @@ public class SimulacaoBancaria {
                 double valorSaque = scanner.nextDouble();
                 
                 //Caso não haja valor suficiente a ser sacado
-                if (valorSaque > saldo){
+                if (!Double.isFinite(valorSaque) || valorSaque <= 0) {
+                    System.out.println("Valor invalido");
+                } else if (valorSaque > saldo){
                 System.out.println(" Saldo Insuficiente");
             } else saldo -= valorSaque;
                 break;

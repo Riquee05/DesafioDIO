@@ -21,7 +21,7 @@ public class VerificadorNumeroConta {
 
     private static void verificarNumeroConta(String numeroConta){
 
-        if (numeroConta.length() != 8){
+        if (!numeroConta.matches("[0-9]{8}")){
             throw new IllegalArgumentException("Numero de conta invalido. Digite exatamente 8 digitos");
         }
     }
